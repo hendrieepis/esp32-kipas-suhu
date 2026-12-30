@@ -14,11 +14,13 @@ const int PIN_SENSOR = 6;   // kaki data DHT11
 
 const char ZONA[] = "WIB-7";  // WITA-8 atau WIT-9, sesuai tempat alatnya
 
+const bool KIRIM_KABAR = true;  // false kalau chat-nya terlalu ramai
+
 extern const uint8_t awal[] asm("_binary_x509_crt_bundle_start");
 extern const uint8_t akhir[] asm("_binary_x509_crt_bundle_end");
 
 struct Balasan { char teks[600]; };
-QueueHandle_t kotakPerintah, kotakBalasan;  // penghubung kedua tugas
+QueueHandle_t kotakPerintah, kotakBalasan, kotakKabar;  // penghubung kedua tugas
 
 // ===== Tugas 1: menunggu pesan. Tidak pernah menyentuh relay. =====
 
@@ -58,6 +60,8 @@ void tungguPesan(void *) {
   String balas;
   for (;;) {
     if (WiFi.status() != WL_CONNECTED) { delay(1000); continue; }
+    Balasan k;  // kabar yang tidak ditanyakan, misalnya kipas menyala sendiri
+    if (xQueueReceive(kotakKabar, &k, 0)) balas = balas == "" ? String(k.teks) : String(k.teks) + "\n\n" + balas;
     String jawaban;
     int kode = tanyaServer(balas, jawaban);
     balas = "";
@@ -103,6 +107,24 @@ unsigned long terbaca = 0;  // kapan sensor terakhir terbaca. 0 berarti belum pe
 bool panas = false;
 bool olehSuhu = false;      // kipas dinyalakan oleh aturan suhu, bukan oleh orang
 
+// Dititipkan ke tugas 1, terkirim paling lama sekitar 20 detik lagi.
+// Internet mati? Tidak dikirim, daripada kabarnya sampai waktu sudah basi.
+void kabari(const String &teks) {
+  Serial.println(teks);
+  if (!KIRIM_KABAR || WiFi.status() != WL_CONNECTED) return;
+  Balasan b;
+  strlcpy(b.teks, teks.c_str(), sizeof b.teks);
+  xQueueOverwrite(kotakKabar, &b);  // cukup kabar yang terbaru
+}
+
+String angka(float x) {  // 26.7 menjadi "26,7"
+  char teks[12];
+  snprintf(teks, sizeof teks, "%.4g", x);
+  String s = teks;
+  s.replace('.', ',');
+  return s;
+}
+
 void nyalakan(unsigned long detik) {
   kipas.mati();  // supaya hitungannya mulai dari nol
   kipas.batas(detik);
@@ -124,7 +146,7 @@ void ikutiJadwal() {
   int sisa = sisaJadwal(jadwal, kini);
   if (sisa && !sedangJadwal) {
     nyalakan(max(1, sisa * 60 - t.tm_sec));
-    Serial.printf("jadwal: nyala %d menit\n", sisa);
+    kabari("Jadwalnya mulai. Kipas kunyalakan.");
   }
   sedangJadwal = sisa > 0;
 }
@@ -148,11 +170,11 @@ void ikutiSuhu() {
   if (panas && !tadi) {
     nyalakan(SENSOR_HILANG / 1000);
     olehSuhu = true;
-    Serial.printf("suhu %.1f: nyala\n", suhu);
+    kabari("Suhu " + angka(suhu) + "°C. Kipas kunyalakan.");
   }
   if (!panas && olehSuhu) {
     matikan();
-    Serial.printf("suhu %.1f: mati\n", suhu);
+    kabari("Suhu " + angka(suhu) + "°C. Kipas kumatikan.");
   }
   // Tiap terbaca, waktunya ditambah semenit. Sensor rusak? Kipas mati sendiri.
   if (olehSuhu) kipas.batas((millis() - sejak + SENSOR_HILANG) / 1000);
@@ -168,14 +190,7 @@ void pakaiAturan(const Jadwal &j, const AturanSuhu &a) {
   sedangJadwal = panas = false;
   ikutiJadwal();
   ikutiSuhu();
-}
-
-String angka(float x) {  // 26.7 menjadi "26,7"
-  char teks[12];
-  snprintf(teks, sizeof teks, "%.4g", x);
-  String s = teks;
-  s.replace('.', ',');
-  return s;
+  xQueueReset(kotakKabar);  // keadaannya sudah ada di balasan
 }
 
 String teksSuhu() {
@@ -253,6 +268,7 @@ void setup() {
   tzset();
   kotakPerintah = xQueueCreate(1, sizeof(Perintah));
   kotakBalasan = xQueueCreate(1, sizeof(Balasan));
+  kotakKabar = xQueueCreate(1, sizeof(Balasan));
   xTaskCreate(tungguPesan, "pesan", 12288, NULL, 1, NULL);
 }
 
@@ -280,8 +296,8 @@ void loop() {
     ikutiSuhu();
   }
   if (kipas.cek()) {
+    kabari(olehSuhu ? "Sensor suhu tidak terbaca. Kipas kumatikan." : "Waktunya habis. Kipas kumatikan.");
     menyala = olehSuhu = panas = false;  // masih panas? Aturan suhu menyalakannya lagi
-    Serial.println("waktunya habis, kipas mati");
   }
   bool kini = digitalRead(PIN_TOMBOL);  // tetap bekerja tanpa internet
   if (dulu == HIGH && kini == LOW) {
