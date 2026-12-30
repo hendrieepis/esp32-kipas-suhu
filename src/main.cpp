@@ -134,7 +134,10 @@ bool sensorSehat() { return terbaca && millis() - terbaca < SENSOR_HILANG; }
 // Dimatikan orang waktu masih panas? Tetap mati sampai kamarnya dingin dulu.
 void ikutiSuhu() {
   float c = sensor.readTemperature(), l = sensor.readHumidity();
-  if (isnan(c) || isnan(l)) return;  // gagal terbaca, coba lagi nanti
+  if (isnan(c) || isnan(l)) {  // coba lagi nanti
+    Serial.println("Sensor suhu tidak terbaca. Cek kabelnya.");
+    return;
+  }
   suhu = c;
   lembap = l;
   terbaca = millis();
