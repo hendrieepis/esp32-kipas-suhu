@@ -96,7 +96,8 @@ bool menyala = false;
 bool sedangJadwal = false;  // sekarang di dalam waktu jadwal
 unsigned long sejak = 0, lama = 0;
 
-const unsigned long SENSOR_HILANG = 60000;  // semenit tidak terbaca berarti rusak
+const unsigned long SENSOR_HILANG = 60000;  // semenit tidak terbaca, kipas dimatikan
+const unsigned long BACAAN_BASI = 10000;    // lebih tua dari 10 detik tidak dilaporkan
 float suhu = 0, lembap = 0;
 unsigned long terbaca = 0;  // kapan sensor terakhir terbaca. 0 berarti belum pernah
 bool panas = false;
@@ -128,7 +129,7 @@ void ikutiJadwal() {
   sedangJadwal = sisa > 0;
 }
 
-bool sensorSehat() { return terbaca && millis() - terbaca < SENSOR_HILANG; }
+bool sensorSehat() { return terbaca && millis() - terbaca < BACAAN_BASI; }
 
 // Membaca sensor, lalu menyalakan atau mematikan kipas. Tidak perlu internet.
 // Dimatikan orang waktu masih panas? Tetap mati sampai kamarnya dingin dulu.
@@ -184,6 +185,7 @@ String teksSuhu() {
 
 String keadaanKipas() {
   if (!menyala) return "Kipas mati.";
+  if (olehSuhu && !sensorSehat()) return "Kipas masih nyala, sebentar lagi mati sendiri.";
   if (olehSuhu) return "Kipas nyala sampai suhunya " + angka(aturan.mati) + "°C.";
   unsigned long lewat = millis() - sejak;
   unsigned long sisa = lewat < lama ? (lama - lewat + 59999) / 60000 : 0;
