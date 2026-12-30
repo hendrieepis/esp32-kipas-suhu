@@ -1,0 +1,25 @@
+site_name: Kipas yang Merasakan Suhu
+site_url: https://hendrieepis.github.io/esp32-kipas-suhu/
+site_description: Tutorial kipas yang menyala dan mati sendiri mengikuti suhu kamar. Sensor DHT11, ESP32-C6, dan aturan yang ditulis AI dari kalimat biasa di Telegram
+repo_url: https://github.com/hendrieepis/esp32-kipas-suhu
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  highlightjs: true
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - Kenapa perlu: index.md
+  - Yang disiapkan: persiapan.md
+  - Langkah demi langkah: langkah.md
+  - Cara kerjanya: cara-kerja.md
+  - Bedah kode server: kode-server.md
+  - Bedah kode alat: kode-alat.md
+  - Tes kabel jumper: kabel.md
+  - Tantangan: tantangan.md
+  - Kalau ada masalah: masalah.md
+  - Catatan: catatan.md
