@@ -28,9 +28,9 @@
 
 ## Rujukan
 
-- [Library DHT dari Adafruit](https://github.com/adafruit/DHT-sensor-library), dipakai di video. Programnya sekarang memakai `include/dht11.h`, [ini alasannya](kode-alat.md#kenapa-tidak-memakai-library)
+- [Library DHT dari Adafruit](https://github.com/adafruit/DHT-sensor-library): tidak dipakai di sini, [ini alasannya](kode-alat.md#kenapa-tidak-memakai-library)
 - [RelayAman](https://github.com/hendrieepis/RelayAman)
 - [UrlFetchApp](https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app)
 - [Dokumentasi DeepSeek](https://api-docs.deepseek.com/)
 
-Videonya: [episode 6 seri ESP32 + AI](https://youtu.be/0myHXca0C4c). Ini lanjutan dari [episode 5, voice note](https://hendrieepis.github.io/esp32-voice-note/).
+Videonya: [episode 6 seri ESP32 + AI](https://youtu.be/JUzqL0BOyno). Ini lanjutan dari [episode 5, voice note](https://hendrieepis.github.io/esp32-voice-note/).

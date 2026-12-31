@@ -74,7 +74,7 @@ Berhasil? Catat juga **kapan** terbacanya, dengan `millis()`: jumlah milidetik s
 
 ### Kenapa tidak memakai library?
 
-**Di video, kodenya masih `sensor.readTemperature()` dari library DHT.** Setelah videonya jadi, kami menemukan masalahnya: alat kami restart sendiri.
+Awalnya kami memakai library DHT dari Adafruit. Lalu kami menemukan masalahnya: alat kami restart sendiri.
 
 DHT11 mengirim angkanya sebagai pulsa yang sangat pendek. Supaya tidak ada yang terlewat, alat berhenti mengurus hal lain selama membaca. Istilahnya, interupsinya dimatikan.
 
