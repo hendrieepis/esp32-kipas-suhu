@@ -27,4 +27,4 @@ node uji/uji_server.mjs                              # tanpa internet, tanpa kun
 DEEPSEEK_API_KEY=... node uji/uji_kalimat.mjs        # tiap kalimat 5 kali
 ```
 
-Lanjutan dari [esp32-voice-note](https://github.com/hendrieepis/esp32-voice-note). Lisensi: [MIT](LICENSE).
+Video: [episode 6 seri ESP32 + AI](https://youtu.be/0myHXca0C4c). Lanjutan dari [esp32-voice-note](https://github.com/hendrieepis/esp32-voice-note). Lisensi: [MIT](LICENSE).
