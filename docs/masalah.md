@@ -11,6 +11,7 @@ Buka **Monitor** di PlatformIO dulu. Hampir semua jawabannya ada di sana.
 | Modulnya panas waktu disentuh | cabut USB segera. VCC dan GND kemungkinan tertukar |
 | Suhunya beda dengan termometer lain | DHT11 bisa meleset sekitar 2 derajat. Sesuaikan angka aturannya |
 | Suhunya terus lebih tinggi | sensornya terlalu dekat dengan ESP32 atau adaptor. Jauhkan |
+| Alatnya restart sendiri, dan di monitor muncul `Interrupt wdt timeout` | programnya masih versi lama. Ambil yang terbaru dari GitHub, lalu upload lagi. [Penjelasannya](kode-alat.md#kenapa-tidak-memakai-library) |
 | Lembapnya melonjak | wajar kalau habis dipegang atau ditiup |
 
 ## Aturan suhunya

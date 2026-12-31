@@ -16,3 +16,5 @@ jobs:
         run: node uji/uji_server.mjs
       - name: Uji hitungan jadwal
         run: g++ -std=c++17 -Wall -I include -I .pio/libdeps/c6/ArduinoJson/src uji/uji.cpp -o /tmp/uji && /tmp/uji
+      - name: Uji pembaca sensor
+        run: g++ -std=c++17 -Wall -I include -I uji/tiruan uji/uji_sensor.cpp -o /tmp/sensor && /tmp/sensor

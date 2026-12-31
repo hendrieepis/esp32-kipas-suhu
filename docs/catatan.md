@@ -28,7 +28,7 @@
 
 ## Rujukan
 
-- [Library DHT dari Adafruit](https://github.com/adafruit/DHT-sensor-library)
+- [Library DHT dari Adafruit](https://github.com/adafruit/DHT-sensor-library), dipakai di video. Programnya sekarang memakai `include/dht11.h`, [ini alasannya](kode-alat.md#kenapa-tidak-memakai-library)
 - [RelayAman](https://github.com/hendrieepis/RelayAman)
 - [UrlFetchApp](https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app)
 - [Dokumentasi DeepSeek](https://api-docs.deepseek.com/)

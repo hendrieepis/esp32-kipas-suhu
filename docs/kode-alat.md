@@ -3,6 +3,7 @@
 | File | Isinya |
 |---|---|
 | `include/suhu.h` | **baru**: aturan suhu dan cara membandingkannya |
+| `include/dht11.h` | **baru**: membaca sensornya |
 | `include/jadwal.h` | jadwal, dari [episode 4](https://hendrieepis.github.io/esp32-jadwal-kalimat/kode-alat/) |
 | `include/perintah.h` | memeriksa jawaban dari server |
 | `src/main.cpp` | Wi-Fi, sensor, relay, dan tombol |
@@ -60,19 +61,33 @@ Suhu 28 muncul dua kali dengan hasil berbeda. Itulah gunanya `tadi`.
 ## 4. Membaca sensor
 
 ```cpp
-  float c = sensor.readTemperature(), l = sensor.readHumidity();
-  if (isnan(c) || isnan(l)) {  // coba lagi nanti
+  if (!bacaDht11(PIN_SENSOR, suhu, lembap)) {  // coba lagi nanti
     Serial.println("Sensor suhu tidak terbaca. Cek kabelnya.");
     return;
   }
-  suhu = c;
-  lembap = l;
   terbaca = millis();
 ```
 
-Kalau gagal, library-nya memberi `NaN`, singkatan dari *not a number*. `isnan` menanyakan itu. Gagal? Pergi saja, coba lagi nanti.
+`bacaDht11()` mengisi `suhu` dan `lembap`, lalu menjawab berhasil atau tidak. Tanda `!` berarti "tidak". Gagal? Pergi saja, coba lagi nanti. Angka yang lama tidak berubah.
 
 Berhasil? Catat juga **kapan** terbacanya, dengan `millis()`: jumlah milidetik sejak alat menyala.
+
+### Kenapa tidak memakai library?
+
+**Di video, kodenya masih `sensor.readTemperature()` dari library DHT.** Setelah videonya jadi, kami menemukan masalahnya: alat kami restart sendiri.
+
+DHT11 mengirim angkanya sebagai pulsa yang sangat pendek. Supaya tidak ada yang terlewat, alat berhenti mengurus hal lain selama membaca. Istilahnya, interupsinya dimatikan.
+
+Nah, kalau satu pulsa tetap terlewat, library itu terus menunggu. ESP32-C6 cuma memberi waktu 0,3 detik. Lewat dari itu, programnya dianggap macet, lalu alatnya restart.
+
+Di `include/dht11.h`, menunggunya kita batasi:
+
+```cpp
+  while (digitalRead(pin) == keadaan)
+    if (micros() - mulai > 200) return -1;
+```
+
+Pulsa DHT11 paling lama sekitar 90 mikrodetik. Sudah 200 dan belum berubah? Berhenti, lalu coba lagi 2,5 detik kemudian.
 
 ## 5. Bertindak waktu berubah
 

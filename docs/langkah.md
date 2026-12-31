@@ -311,7 +311,7 @@ Kali ini **alat dan servernya sama-sama diganti**. Bot, kunci, token, nomor, dan
 1. Kerjakan [langkah 1](#1-ambil-programnya) dan [langkah 2](#2-pasang-sensornya).
 2. Salin `include/secrets.h` dari folder episode lama ke folder `include` yang baru. Isinya sama persis.
 3. `ZONA` kalian bukan `WIB-7`? Ganti lagi di `src/main.cpp`.
-4. **Upload**. Library sensornya terpasang sendiri oleh PlatformIO.
+4. **Upload**. Pembaca sensornya sudah ada di `include/dht11.h`, jadi tidak perlu memasang library DHT.
 
 **Servernya:**
 

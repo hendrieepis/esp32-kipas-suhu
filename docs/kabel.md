@@ -45,7 +45,7 @@ Cek berurutan, dari yang paling sering:
 1. **Urutan kaki.** Ikuti tulisan di modul, bukan gambar di internet.
 2. **Pin data.** Harus di pin 6, sesuai `PIN_SENSOR` di `src/main.cpp`.
 3. **Tegangan.** Ukur VCC dan GND di sisi sensor, dengan USB tersambung dan multimeter di mode **volt DC**. Harus sekitar 3,3. Hati-hati, ujungnya jangan saling menyentuh.
-4. **Jenis sensor.** DHT22 yang bentuknya mirip perlu `DHT22`, bukan `DHT11`, di baris `DHT sensor(PIN_SENSOR, DHT11);`.
+4. **Jenis sensor.** Program ini khusus DHT11, yang biasanya biru. DHT22 bentuknya mirip dan biasanya putih, tapi cara menulis angkanya berbeda, jadi hasilnya tidak akan benar.
 5. **Sensornya sendiri.** Coba sensor lain kalau ada.
 
 Program justru diperiksa terakhir, apalagi kalau **tadi bisa dan sekarang tidak** padahal kodenya sama.
