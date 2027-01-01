@@ -4,7 +4,7 @@
 |---|---|
 | `include/suhu.h` | **baru**: aturan suhu dan cara membandingkannya |
 | `include/dht11.h` | **baru**: membaca sensornya |
-| `include/jadwal.h` | jadwal, dari [episode 4](https://hendrieepis.github.io/esp32-jadwal-kalimat/kode-alat/) |
+| `include/jadwal.h` | jadwal, dari [episode 5](https://hendrieepis.github.io/esp32-jadwal-kalimat/kode-alat/) |
 | `include/perintah.h` | memeriksa jawaban dari server |
 | `src/main.cpp` | Wi-Fi, sensor, relay, dan tombol |
 

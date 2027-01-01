@@ -105,6 +105,6 @@ Kenapa `pakaiAturan` tidak perlu diubah? Dari dulu dia menyimpan jadwal **dan** 
 
 **Coba buktikan:** buat aturan dengan jam yang mulai beberapa menit lagi, lalu jepit sensornya. Sebelum jamnya, kipas harus diam.
 
-**Yang perlu diingat:** karena sekarang memakai jam, alatnya perlu internet sebentar setelah listrik mati, seperti di episode 4.
+**Yang perlu diingat:** karena sekarang memakai jam, alatnya perlu internet sebentar setelah listrik mati, seperti di episode 5.
 
 `uji/uji_server.mjs` dan `uji/uji.cpp` masih mengharapkan jawaban yang lama untuk "gabung", jadi bagian itu akan gagal. Mengubah ujinya termasuk tantangan ini.

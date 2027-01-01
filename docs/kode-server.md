@@ -72,7 +72,7 @@ Mau membuatnya bisa dua-duanya? Itu [tantangan ketiga](tantangan.md#3-tiap-malam
   const pesan = ambilPesan();
 ```
 
-Tidak ada kode baru untuk kabar otomatis. Sejak episode 3, alat sudah menitipkan `balas` tiap kali menghubungi server. Dulu isinya selalu jawaban. Sekarang boleh juga kabar.
+Tidak ada kode baru untuk kabar otomatis. Sejak episode 4, alat sudah menitipkan `balas` tiap kali menghubungi server. Dulu isinya selalu jawaban. Sekarang boleh juga kabar.
 
 Perhatikan urutannya: kabar dikirim **sebelum** server mengambil pesan baru, jauh sebelum `tanyaAI`. Itu sebabnya kabar tidak memakai token.
 

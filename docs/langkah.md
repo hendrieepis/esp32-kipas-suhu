@@ -2,7 +2,7 @@
 
 Kerjakan berurutan. Tiap langkah ada tanda berhasilnya, jadi kalau macet, kalian tahu macetnya di mana.
 
-Alat episode 4 atau 5 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-4-atau-5).
+Alat episode 5 atau 6 sudah jalan? Langsung ke [jalan pintas](#jalan-pintas-dari-episode-5-atau-6).
 
 | Langkah | Hasilnya |
 |---|---|
@@ -302,7 +302,7 @@ Ganti `true` jadi `false`, simpan, lalu **Upload** lagi. Kipasnya tetap bekerja 
 
 Pilihan di tangan kalian. Mau tahu mana yang memakai token? [Tabelnya di sini](cara-kerja.md#mana-yang-memakai-token).
 
-## Jalan pintas dari episode 4 atau 5
+## Jalan pintas dari episode 5 atau 6
 
 Kali ini **alat dan servernya sama-sama diganti**. Bot, kunci, token, nomor, dan kartunya tetap yang lama.
 

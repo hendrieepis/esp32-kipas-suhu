@@ -33,4 +33,4 @@
 - [UrlFetchApp](https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app)
 - [Dokumentasi DeepSeek](https://api-docs.deepseek.com/)
 
-Videonya: [episode 6 seri ESP32 + AI](https://youtu.be/JUzqL0BOyno). Ini lanjutan dari [episode 5, voice note](https://hendrieepis.github.io/esp32-voice-note/).
+Videonya: [episode 7 seri ESP32 + AI](https://youtu.be/EnxmQsP_9D8). Ini lanjutan dari [episode 6, voice note](https://hendrieepis.github.io/esp32-voice-note/).

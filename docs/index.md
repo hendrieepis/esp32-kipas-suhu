@@ -41,6 +41,6 @@ Bisa saja tiap menit suhunya dikirim ke AI, lalu AI menjawab nyala atau mati. Ta
 
 !!! note "Kapan tidak perlu?"
 
-    Kipasnya memang selalu dipakai di jam yang sama? [Jadwal dari episode 4](https://hendrieepis.github.io/esp32-jadwal-kalimat/) sudah cukup, tanpa sensor.
+    Kipasnya memang selalu dipakai di jam yang sama? [Jadwal dari episode 5](https://hendrieepis.github.io/esp32-jadwal-kalimat/) sudah cukup, tanpa sensor.
 
 [Mulai dari yang disiapkan](persiapan.md){ .tombol }

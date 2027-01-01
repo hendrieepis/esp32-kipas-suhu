@@ -56,4 +56,4 @@ Buka **Monitor** di PlatformIO dulu. Hampir semua jawabannya ada di sana.
 | `{"galat":"pemilik"}` | `ID_PEMILIK` belum diisi |
 | `{"galat":"server"}` | biasanya `TOKEN_BOT` salah, atau dua alat memakai satu bot |
 
-Masalah voice note? Lihat [episode 5](https://hendrieepis.github.io/esp32-voice-note/masalah/). Jadwal? [Episode 4](https://hendrieepis.github.io/esp32-jadwal-kalimat/masalah/). Kabel USB atau upload? [Episode 1](https://hendrieepis.github.io/esp32-remote-kalimat/masalah/).
+Masalah voice note? Lihat [episode 6](https://hendrieepis.github.io/esp32-voice-note/masalah/). Jadwal? [Episode 5](https://hendrieepis.github.io/esp32-jadwal-kalimat/masalah/). Kabel USB atau upload? [Episode 1](https://hendrieepis.github.io/esp32-remote-kalimat/masalah/).

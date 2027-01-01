@@ -18,7 +18,7 @@ Tiap 2,5 detik ESP32-C6 mengulang tiga hal:
 2. bandingkan dengan dua angka tadi,
 3. gerakkan relay, tapi **cuma kalau keadaannya berubah**.
 
-Tidak ada langkah yang memerlukan internet. Jam pun tidak perlu diketahui, berbeda dengan jadwal di episode 4.
+Tidak ada langkah yang memerlukan internet. Jam pun tidak perlu diketahui, berbeda dengan jadwal di episode 5.
 
 ## Kenapa dua angka?
 

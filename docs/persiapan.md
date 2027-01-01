@@ -2,7 +2,7 @@
 
 | Barang | Keterangan |
 |---|---|
-| Papan relay ESP32-C6 | relay di pin 19 dan tombol BOOT di pin 9, sama seperti episode 1 sampai 5 |
+| Papan relay ESP32-C6 | relay di pin 19 dan tombol BOOT di pin 9, sama seperti episode 1 dan 3 sampai 6 |
 | **Sensor DHT11** | pilih yang berupa **modul** dengan 3 kaki |
 | **3 kabel jumper** | siapkan beberapa cadangan. [Ini alasannya](kabel.md) |
 | **Multimeter** | untuk mengetes kabel. Yang murah pun cukup |
@@ -27,7 +27,7 @@ Jadi angka 30 di layar mungkin sebenarnya 28 atau 32. Yang penting kalian memili
 | Keadaan kalian | Mulai dari |
 |---|---|
 | Baru mulai di episode ini | [langkah 1](langkah.md#1-ambil-programnya), kerjakan semuanya |
-| Alat episode 4 atau 5 sudah jalan | [jalan pintas](langkah.md#jalan-pintas-dari-episode-4-atau-5) |
+| Alat episode 5 atau 6 sudah jalan | [jalan pintas](langkah.md#jalan-pintas-dari-episode-5-atau-6) |
 
 ## Istilah yang akan muncul
 

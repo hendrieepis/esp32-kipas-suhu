@@ -11,7 +11,7 @@ Kirim "kalau kamar lebih dari 30 derajat nyalain, kalau sudah 27 matiin" ke bot.
 ## Cara singkat
 
 1. Cabut USB. Sambungkan DHT11: VCC ke 3V3, GND ke GND, DATA ke pin 6.
-2. **Sudah punya [episode 4](https://github.com/hendrieepis/esp32-jadwal-kalimat) atau [5](https://github.com/hendrieepis/esp32-voice-note)?** Salin `include/secrets.h` yang lama, upload program ini, lalu ganti isi `Code.gs` dengan `server/Kode.gs` dan terbitkan **New version**.
+2. **Sudah punya [episode 5](https://github.com/hendrieepis/esp32-jadwal-kalimat) atau [6](https://github.com/hendrieepis/esp32-voice-note)?** Salin `include/secrets.h` yang lama, upload program ini, lalu ganti isi `Code.gs` dengan `server/Kode.gs` dan terbitkan **New version**.
 3. **Baru mulai di sini?** Ikuti [langkah demi langkah](https://hendrieepis.github.io/esp32-kipas-suhu/langkah/).
 
 **Sensor tidak terbaca?** [Tes kabel jumpernya dulu](https://hendrieepis.github.io/esp32-kipas-suhu/kabel/), baru bongkar programnya.
@@ -27,4 +27,4 @@ node uji/uji_server.mjs                              # tanpa internet, tanpa kun
 DEEPSEEK_API_KEY=... node uji/uji_kalimat.mjs        # tiap kalimat 5 kali
 ```
 
-Video: [episode 6 seri ESP32 + AI](https://youtu.be/JUzqL0BOyno). Lanjutan dari [esp32-voice-note](https://github.com/hendrieepis/esp32-voice-note). Lisensi: [MIT](LICENSE).
+Video: [episode 7 seri ESP32 + AI](https://youtu.be/EnxmQsP_9D8). Lanjutan dari [esp32-voice-note](https://github.com/hendrieepis/esp32-voice-note). Lisensi: [MIT](LICENSE).
