@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-suhu/tantangan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tantangan - Kipas yang Merasakan Suhu</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tantangan";
+        var mkdocs_page_input_path = "tantangan.md";
+        var mkdocs_page_url = "/esp32-kipas-suhu/tantangan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas yang Merasakan Suhu
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Tantangan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-jaraknya-lebih-lebar">1. Jaraknya lebih lebar</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-kabar-cuma-untuk-yang-penting">2. Kabar cuma untuk yang penting</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-tiap-malam-tapi-kalau-panas-saja">3. "Tiap malam, tapi kalau panas saja"</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas yang Merasakan Suhu</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Tantangan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tantangan">Tantangan</h1>
+<p>Dari yang paling mudah.</p>
+<h2 id="1-jaraknya-lebih-lebar">1. Jaraknya lebih lebar</h2>
+<p>Kalau kalian cuma menyebut satu angka, jaraknya 2 derajat. Ubah jadi 3, supaya relay lebih jarang berbunyi.</p>
+<p>Petunjuk: ada di <code>lengkapi</code>, di <code>server/Kode.gs</code>. Angka 2-nya muncul <strong>dua kali</strong>. Kenapa dua-duanya harus diganti?</p>
+<p><strong>Coba buktikan:</strong> kirim "kalau suhunya di atas 31 nyalain sendiri ya". Aturannya harus nyala 31, mati 28.</p>
+<h2 id="2-kabar-cuma-untuk-yang-penting">2. Kabar cuma untuk yang penting</h2>
+<p><code>KIRIM_KABAR</code> mematikan semua kabar, termasuk "Sensor suhu tidak terbaca". Padahal yang itu penting. Bagaimana supaya kabar nyala dan mati diam, tapi kabar sensor tetap terkirim?</p>
+<details>
+<summary>Lihat jawabannya</summary>
+<p>Di <code>src/main.cpp</code>, tambahkan satu pilihan di <code>kabari</code>:</p>
+<pre><code class="language-cpp">void kabari(const String &amp;teks, bool penting = false) {
+  Serial.println(teks);
+  if ((!KIRIM_KABAR &amp;&amp; !penting) || WiFi.status() != WL_CONNECTED) return;
+</code></pre>
+<p>Lalu di <code>loop()</code>, bagian <code>kipas.cek()</code>:</p>
+<pre><code class="language-cpp">    kabari(olehSuhu ? &quot;Sensor suhu tidak terbaca. Kipas kumatikan.&quot; : &quot;Waktunya habis. Kipas kumatikan.&quot;, olehSuhu);
+</code></pre>
+<p><code>bool penting = false</code> artinya: kalau tidak disebut, dianggap tidak penting. Jadi pemanggil yang lain tidak perlu diubah.</p>
+</details>
+<p><strong>Coba buktikan:</strong> isi <code>KIRIM_KABAR</code> dengan <code>false</code>, lalu ulangi <a href="../langkah/#13-cabut-sensornya">langkah 13</a>.</p>
+<h2 id="3-tiap-malam-tapi-kalau-panas-saja">3. "Tiap malam, tapi kalau panas saja"</h2>
+<p>Ini yang paling seru: jadwal <strong>dan</strong> suhu sekaligus.</p>
+<blockquote>
+<p>tiap malam jam 10 sampai 4 pagi, tapi kalau di atas 29 derajat aja</p>
+</blockquote>
+<p>Sekarang botnya menolak. Pikirkan dulu: siapa yang boleh menyalakan kipas, jadwalnya atau suhunya?</p>
+<details>
+<summary>Lihat jawabannya</summary>
+<p>Suhunya. Jadwal cuma jadi <strong>pintu</strong>: di luar jamnya, kamar dianggap tidak panas.</p>
+<p><strong>Di <code>server/Kode.gs</code></strong>, ganti baris <code>{"kipas":"gabung"}</code> di dalam <code>ATURAN</code>:</p>
+<pre><code class="language-js">{&quot;kipas&quot;:&quot;gabung&quot;,&quot;isi&quot;:[...],&quot;nyala&quot;:29,&quot;mati&quot;:null} kalau jam atau hari digabung dengan suhu, misalnya &quot;tiap malam, tapi kalau panas saja&quot;. Isinya seperti jadwal, angkanya seperti aturan suhu.
+</code></pre>
+<p>Lalu di <code>rapikan</code>, hapus <code>"gabung"</code> dari daftar di baris pertama, dan ganti bagian jadwalnya:</p>
+<pre><code class="language-js">  if ([&quot;jadwal&quot;, &quot;gabung&quot;].includes(j.kipas) &amp;&amp; Array.isArray(j.isi) &amp;&amp; j.isi.length &lt;= 6)
+    return { ...(j.kipas === &quot;gabung&quot; ? lengkapi(j.nyala, j.mati) : {}), kipas: j.kipas, isi: j.isi.map((r) =&gt; ({ hari: r.hari.map(Number), mulai: jam(r.mulai), selesai: jam(r.selesai) })) };
+</code></pre>
+<p><strong>Di <code>include/perintah.h</code></strong>, hapus <code>{"gabung", GABUNG}</code> dari daftar <code>POLOS</code>, lalu tambahkan sebelum bagian <code>"suhu"</code>:</p>
+<pre><code class="language-cpp">  if (!strcmp(kipas, &quot;gabung&quot;)) {
+    if (bacaJadwal(j[&quot;isi&quot;], p.jadwal) &amp;&amp; bacaSuhu(j, p.suhu) &amp;&amp; aturanWajar(p.suhu))
+      p.aksi = jadwalKelamaan(p.jadwal) ? KELAMAAN : GABUNG;
+    return p;
+  }
+</code></pre>
+<p><strong>Di <code>src/main.cpp</code></strong>, empat tempat. Di <code>ikutiJadwal</code>, jadwal tidak menyalakan kipas kalau ada aturan suhu:</p>
+<pre><code class="language-cpp">  if (sisa &amp;&amp; !sedangJadwal &amp;&amp; !aturan.nyala) {
+</code></pre>
+<p>Di <code>ikutiSuhu</code>, ini pintunya:</p>
+<pre><code class="language-cpp">  panas = (!jadwal.jumlah || sedangJadwal) &amp;&amp; sedangPanas(aturan, suhu, tadi);
+</code></pre>
+<p>Di <code>jalankan</code>, ganti <code>case GABUNG</code> supaya bertanya dulu:</p>
+<pre><code class="language-cpp">    case GABUNG:
+      draf = p;
+      return &quot;Aturannya begini?\n&quot; + teksJadwal(p.jadwal) + &quot;\nCuma di jam itu:\n&quot; + teksAturan(p.suhu) + &quot;\nBalas ya atau tidak.&quot;;
+</code></pre>
+<p>Dan di <code>case LIHAT</code>, tampilkan dua-duanya:</p>
+<pre><code class="language-cpp">      if (aturan.nyala) return (jadwal.jumlah ? teksJadwal(jadwal) + &quot;\n&quot; : &quot;&quot;) + teksAturan(aturan) + teksSuhu();
+</code></pre>
+<p>Kenapa <code>pakaiAturan</code> tidak perlu diubah? Dari dulu dia menyimpan jadwal <strong>dan</strong> suhu. Selama ini salah satunya saja yang kosong.</p>
+</details>
+<p><strong>Coba buktikan:</strong> buat aturan dengan jam yang mulai beberapa menit lagi, lalu jepit sensornya. Sebelum jamnya, kipas harus diam.</p>
+<p><strong>Yang perlu diingat:</strong> karena sekarang memakai jam, alatnya perlu internet sebentar setelah listrik mati, seperti di episode 5.</p>
+<p><code>uji/uji_server.mjs</code> dan <code>uji/uji.cpp</code> masih mengharapkan jawaban yang lama untuk "gabung", jadi bagian itu akan gagal. Mengubah ujinya termasuk tantangan ini.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../kabel/" class="btn btn-neutral float-left" title="Tes kabel jumper"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../masalah/" class="btn btn-neutral float-right" title="Kalau ada masalah">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-suhu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../kabel/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../masalah/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

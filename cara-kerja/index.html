@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-suhu/cara-kerja/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Cara kerjanya - Kipas yang Merasakan Suhu</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Cara kerjanya";
+        var mkdocs_page_input_path = "cara-kerja.md";
+        var mkdocs_page_url = "/esp32-kipas-suhu/cara-kerja/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas yang Merasakan Suhu
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Cara kerjanya</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#dari-kalimat-jadi-aturan">Dari kalimat jadi aturan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#setelah-itu-alat-bekerja-sendiri">Setelah itu, alat bekerja sendiri</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kenapa-dua-angka">Kenapa dua angka?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kalau-sensornya-rusak">Kalau sensornya rusak</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kalau-kalian-ikut-campur">Kalau kalian ikut campur</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mana-yang-memakai-token">Mana yang memakai token?</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas yang Merasakan Suhu</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Cara kerjanya</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="cara-kerjanya">Cara kerjanya</h1>
+<h2 id="dari-kalimat-jadi-aturan">Dari kalimat jadi aturan</h2>
+<ol>
+<li>Kalian mengirim kalimat, lewat ketikan atau voice note.</li>
+<li>Server memberikannya ke AI. AI cuma menyalin angka yang disebut: <code>{"kipas":"suhu","nyala":30,"mati":27}</code></li>
+<li>Angka yang tidak disebut diisi server.</li>
+<li>Alat memeriksa angkanya. Masuk akal? Botnya bertanya, "Aturannya begini?"</li>
+<li>Kalian menekan <strong>ya</strong>. Aturannya disimpan di alat, dan tetap ada walaupun listrik mati.</li>
+</ol>
+<p>Sampai di sini tugas AI selesai.</p>
+<h2 id="setelah-itu-alat-bekerja-sendiri">Setelah itu, alat bekerja sendiri</h2>
+<p>Tiap 2,5 detik ESP32-C6 mengulang tiga hal:</p>
+<ol>
+<li>baca suhu,</li>
+<li>bandingkan dengan dua angka tadi,</li>
+<li>gerakkan relay, tapi <strong>cuma kalau keadaannya berubah</strong>.</li>
+</ol>
+<p>Tidak ada langkah yang memerlukan internet. Jam pun tidak perlu diketahui, berbeda dengan jadwal di episode 5.</p>
+<h2 id="kenapa-dua-angka">Kenapa dua angka?</h2>
+<p>Suhu tidak pernah benar-benar diam. Di sekitar 30 derajat, bacaannya bisa 29,9 lalu 30,1 lalu 29,9 lagi.</p>
+<p><img alt="Dengan satu batas relay nyala-mati terus, dengan dua batas relay tenang" src="../gambar/dua-angka.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Suhu</th>
+<th>Yang dilakukan (nyala 30, mati 27)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 atau lebih</td>
+<td>menyala</td>
+</tr>
+<tr>
+<td>di antara 27 dan 30</td>
+<td><strong>lanjutkan keadaan terakhir</strong></td>
+</tr>
+<tr>
+<td>27 atau kurang</td>
+<td>mati</td>
+</tr>
+</tbody>
+</table>
+<p>Jadi di 28 derajat kipasnya bisa menyala, bisa juga mati. Tergantung datangnya dari mana: baru turun dari 30, atau baru naik dari 27.</p>
+<p>Kulkas dan AC juga bekerja seperti ini. Namanya <strong>histeresis</strong>. Tanpa itu, relay berbunyi klik terus dan cepat aus.</p>
+<h2 id="kalau-sensornya-rusak">Kalau sensornya rusak</h2>
+<p>Bahayanya: sensor lepas waktu kipas menyala, lalu tidak ada yang menyuruhnya mati.</p>
+<p>Karena itu alatnya tidak pernah menyalakan kipas "sampai dingin". Tiap kali suhu terbaca, kipas cuma diberi <strong>izin menyala semenit lagi</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Keadaan</th>
+<th>Yang terjadi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor terbaca</td>
+<td>izinnya diperpanjang terus</td>
+</tr>
+<tr>
+<td>Sekali dua kali gagal baca</td>
+<td>tidak apa-apa, izinnya masih ada</td>
+</tr>
+<tr>
+<td>Tidak terbaca semenit</td>
+<td>izinnya habis, kipas mati</td>
+</tr>
+</tbody>
+</table>
+<p>Jadi kita tidak perlu menulis "kalau rusak, matikan". Mati itu yang terjadi kalau <strong>tidak ada</strong> kabar baik.</p>
+<p>Suhu yang lebih tua dari 10 detik juga tidak dilaporkan. Lebih baik bot mengaku "tidak terbaca" daripada menyebut angka basi.</p>
+<h2 id="kalau-kalian-ikut-campur">Kalau kalian ikut campur</h2>
+<table>
+<thead>
+<tr>
+<th>Yang kalian lakukan</th>
+<th>Yang terjadi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mengirim "matiin" waktu masih panas</td>
+<td>mati, dan tetap mati sampai suhunya turun ke angka mati dulu</td>
+</tr>
+<tr>
+<td>Mengirim "nyalain" waktu dingin</td>
+<td>menyala 60 menit, lalu mati</td>
+</tr>
+<tr>
+<td>Membuat jadwal baru</td>
+<td>menggantikan aturan suhu, setelah kalian jawab <code>ya</code></td>
+</tr>
+<tr>
+<td>Mengirim "aturan suhunya dihapus aja"</td>
+<td>jadwal dan aturan suhu dihapus</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mana-yang-memakai-token">Mana yang memakai token?</h2>
+<p>Kabar otomatis membuat alat ini enak dipakai, dan wajar kalau kalian khawatir token cepat habis. Ini pembagiannya:</p>
+<table>
+<thead>
+<tr>
+<th>Kejadian</th>
+<th>Memakai token AI?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kipas menyala atau mati sendiri</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Kabar otomatis, misalnya "Suhu 30,2°C. Kipas kunyalakan."</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Menekan tombol <strong>ya</strong> atau <strong>tidak</strong></td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Menekan tombol BOOT di papan</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Bertanya "suhu kamarku berapa?"</td>
+<td><strong>ya</strong>, sekali</td>
+</tr>
+<tr>
+<td>Menyuruh atau membuat aturan lewat ketikan</td>
+<td><strong>ya</strong>, sekali</td>
+</tr>
+<tr>
+<td>Voice note</td>
+<td><strong>ya</strong>, dua kali: mendengar, lalu menerjemahkan</td>
+</tr>
+</tbody>
+</table>
+<p>Kenapa kabar otomatis gratis? Kalimatnya sudah jadi di alat. Server cuma meneruskannya ke Telegram, AI-nya tidak dipanggil.</p>
+<div class="admonition warning">
+<p class="admonition-title">Yang bikin token cepat habis</p>
+<p>Bukan kipasnya, tapi <strong>kalimat yang kalian kirim</strong>. Bertanya suhu tiap lima menit berarti memanggil AI terus. Kabar otomatis malah bisa menghemat, karena kalian tidak perlu bertanya.</p>
+<p>Server membatasi 50 kalimat sehari. Mau lebih ketat? Kecilkan <code>JATAH_HARIAN</code> di <code>Kode.gs</code>, lalu terbitkan <strong>New version</strong>.</p>
+</div>
+<p>Yang perlu dipilih itu ramainya chat:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>KIRIM_KABAR = true</code></th>
+<th><code>KIRIM_KABAR = false</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tahu kapan kipas bekerja</td>
+<td>ya</td>
+<td>harus bertanya, dan bertanya memakai token</td>
+</tr>
+<tr>
+<td>Tahu kalau sensornya lepas</td>
+<td>ya</td>
+<td>harus bertanya</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>bisa ramai</td>
+<td>sepi</td>
+</tr>
+</tbody>
+</table>
+<p>Dua-duanya benar, <strong>pilihan di tangan kalian</strong>. <a href="../langkah/#14-pilih-kabar-otomatis-atau-tidak">Cara menggantinya di langkah 14</a>.</p>
+<p>Kabarnya bisa telat sampai sekitar 20 detik, karena menunggu giliran alat menghubungi server. Kipasnya sendiri tidak menunggu.</p>
+<p><a class="tombol" href="../kode-server/">Bedah kode servernya</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../langkah/" class="btn btn-neutral float-left" title="Langkah demi langkah"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../kode-server/" class="btn btn-neutral float-right" title="Bedah kode server">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-suhu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../langkah/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../kode-server/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/esp32-kipas-suhu/masalah/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Kalau ada masalah - Kipas yang Merasakan Suhu</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Kalau ada masalah";
+        var mkdocs_page_input_path = "masalah.md";
+        var mkdocs_page_url = "/esp32-kipas-suhu/masalah/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Kipas yang Merasakan Suhu
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa perlu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Cara kerjanya</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-server/">Bedah kode server</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kode-alat/">Bedah kode alat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../kabel/">Tes kabel jumper</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Kalau ada masalah</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#sensornya">Sensornya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#aturan-suhunya">Aturan suhunya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bot-nya-menjawab-tapi">Bot-nya menjawab, tapi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kabar-otomatisnya">Kabar otomatisnya</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bot-nya-diam-saja">Bot-nya diam saja</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Kipas yang Merasakan Suhu</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Kalau ada masalah</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="kalau-ada-masalah">Kalau ada masalah</h1>
+<p>Buka <strong>Monitor</strong> di PlatformIO dulu. Hampir semua jawabannya ada di sana.</p>
+<h2 id="sensornya">Sensornya</h2>
+<table>
+<thead>
+<tr>
+<th>Yang terjadi</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Sensor suhu tidak terbaca."</td>
+<td><a href="../kabel/">tes kabelnya dulu</a>, baru periksa yang lain</td>
+</tr>
+<tr>
+<td>Kadang terbaca, kadang tidak</td>
+<td>biasanya kabel hampir putus. Goyangkan sambil dites</td>
+</tr>
+<tr>
+<td>Modulnya panas waktu disentuh</td>
+<td>cabut USB segera. VCC dan GND kemungkinan tertukar</td>
+</tr>
+<tr>
+<td>Suhunya beda dengan termometer lain</td>
+<td>DHT11 bisa meleset sekitar 2 derajat. Sesuaikan angka aturannya</td>
+</tr>
+<tr>
+<td>Suhunya terus lebih tinggi</td>
+<td>sensornya terlalu dekat dengan ESP32 atau adaptor. Jauhkan</td>
+</tr>
+<tr>
+<td>Alatnya restart sendiri, dan di monitor muncul <code>Interrupt wdt timeout</code></td>
+<td>programnya masih versi lama. Ambil yang terbaru dari GitHub, lalu upload lagi. <a href="../kode-alat/#kenapa-tidak-memakai-library">Penjelasannya</a></td>
+</tr>
+<tr>
+<td>Lembapnya melonjak</td>
+<td>wajar kalau habis dipegang atau ditiup</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aturan-suhunya">Aturan suhunya</h2>
+<table>
+<thead>
+<tr>
+<th>Yang terjadi</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sudah panas, kipasnya diam</td>
+<td>tanya "aturan suhunya apa?". Tadi dimatikan orang? Dia menunggu kamarnya dingin dulu</td>
+</tr>
+<tr>
+<td>Kipas menyala, padahal suhunya di bawah angka nyala</td>
+<td>wajar, belum sampai angka mati. <a href="../cara-kerja/#kenapa-dua-angka">Alasannya di sini</a></td>
+</tr>
+<tr>
+<td>Terlalu sering nyala dan mati</td>
+<td>jauhkan kedua angkanya, misalnya 30 dan 26</td>
+</tr>
+<tr>
+<td>Kipas tidak pernah mati</td>
+<td>angka matinya lebih rendah dari suhu terdingin di kamar kalian. Naikkan</td>
+</tr>
+<tr>
+<td>Mati sendiri setelah semenit</td>
+<td>sensornya tidak terbaca</td>
+</tr>
+<tr>
+<td>Aturannya hilang</td>
+<td>kalian membuat jadwal baru, atau belum menjawab <code>ya</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="bot-nya-menjawab-tapi">Bot-nya menjawab, tapi</h2>
+<table>
+<thead>
+<tr>
+<th>Jawabannya</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Suhunya harus antara 15 dan 45°C, dan angka nyala lebih tinggi dari angka mati."</td>
+<td>perbaiki angkanya, jaraknya paling sedikit 1 derajat</td>
+</tr>
+<tr>
+<td>"Baru bisa salah satu, jadwal atau suhu."</td>
+<td>pilih satu, atau kerjakan <a href="../tantangan/#3-tiap-malam-tapi-kalau-panas-saja">tantangan 3</a></td>
+</tr>
+<tr>
+<td>"Tidak ada aturan yang menunggu jawaban."</td>
+<td>kalian mengirim pesan lain sebelum <code>ya</code>. Kirim lagi aturannya</td>
+</tr>
+<tr>
+<td>"Maaf, tidak paham." untuk kalimat suhu</td>
+<td>servernya masih versi lama. <strong>Deploy</strong>, <strong>Manage deployments</strong>, pensil, <strong>New version</strong></td>
+</tr>
+<tr>
+<td>"Jatah hari ini habis."</td>
+<td>tunggu besok, atau naikkan <code>JATAH_HARIAN</code> lalu terbitkan versi baru</td>
+</tr>
+<tr>
+<td>"Saldo AI habis."</td>
+<td>isi saldo DeepSeek. Aturan suhunya tetap jalan</td>
+</tr>
+<tr>
+<td>"AI tidak menjawab. Kipas tidak diubah."</td>
+<td>cek <code>DEEPSEEK_API_KEY</code> di Script Properties</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kabar-otomatisnya">Kabar otomatisnya</h2>
+<table>
+<thead>
+<tr>
+<th>Yang terjadi</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat terlalu ramai</td>
+<td>ganti <code>KIRIM_KABAR</code> jadi <code>false</code>. <a href="../langkah/#14-pilih-kabar-otomatis-atau-tidak">Caranya di langkah 14</a></td>
+</tr>
+<tr>
+<td>Sudah diganti, masih ramai</td>
+<td>belum di-upload ulang ke alat</td>
+</tr>
+<tr>
+<td>Kabarnya telat</td>
+<td>wajar, bisa sampai sekitar 20 detik</td>
+</tr>
+<tr>
+<td>Ada kejadian yang tidak dikabarkan</td>
+<td>internetnya sedang mati, atau ada kabar yang lebih baru. Yang dikirim cuma yang terakhir</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bot-nya-diam-saja">Bot-nya diam saja</h2>
+<table>
+<thead>
+<tr>
+<th>Di monitor</th>
+<th>Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Wi-Fi terputus.</code>, atau tidak ada tulisan Wi-Fi</td>
+<td>cek <code>WIFI_NAMA</code> dan <code>WIFI_SANDI</code>. Harus Wi-Fi 2,4 GHz</td>
+</tr>
+<tr>
+<td><code>Server tidak menjawab</code></td>
+<td>cek internet, dan pastikan <code>SERVER_URL</code> berakhiran <code>/exec</code>. <strong>Who has access</strong> harus <strong>Anyone</strong></td>
+</tr>
+<tr>
+<td><code>{"galat":"kartu"}</code></td>
+<td><code>KARTU</code> harus yang terakhir dibuat, dan <code>NAMA_ALAT</code> di <code>secrets.h</code> harus sama dengan di <code>Kode.gs</code></td>
+</tr>
+<tr>
+<td><code>{"galat":"pemilik"}</code></td>
+<td><code>ID_PEMILIK</code> belum diisi</td>
+</tr>
+<tr>
+<td><code>{"galat":"server"}</code></td>
+<td>biasanya <code>TOKEN_BOT</code> salah, atau dua alat memakai satu bot</td>
+</tr>
+</tbody>
+</table>
+<p>Masalah voice note? Lihat <a href="https://hendrieepis.github.io/esp32-voice-note/masalah/">episode 6</a>. Jadwal? <a href="https://hendrieepis.github.io/esp32-jadwal-kalimat/masalah/">Episode 5</a>. Kabel USB atau upload? <a href="https://hendrieepis.github.io/esp32-remote-kalimat/masalah/">Episode 1</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tantangan/" class="btn btn-neutral float-left" title="Tantangan"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../catatan/" class="btn btn-neutral float-right" title="Catatan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/esp32-kipas-suhu" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../tantangan/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../catatan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
